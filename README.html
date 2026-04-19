@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Results - User Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+        h4 {
+            color: #95a5a6;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        .note {
+            background-color: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        .tip {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li:before {
+            content: "☐ ";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        strong {
+            color: #2c3e50;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style: none;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏋️ Performance Results - User Guide</h1>
+
+        <h2>Welcome!</h2>
+        <p>Performance Results is a desktop application for tracking your CrossFit workouts, weightlifting sessions, and personal records. This guide will help you get started and make the most of all features.</p>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#installation">Installation & Setup</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#features">Key Features</a></li>
+                <li><a href="#tips">Tips & Tricks</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+
+        <h2 id="installation">📥 Installation & Setup</h2>
+
+        <h3>Option 1: Standalone Executable (Recommended)</h3>
+        <p><strong>No Python installation required!</strong></p>
+        <ol>
+            <li>Download <code>PerformanceResults.exe</code> from the releases</li>
+            <li>Double-click to run</li>
+            <li>That's it! All dependencies are included</li>
+        </ol>
+
+        <h3>Option 2: Run from Source</h3>
+        <p><strong>For developers or advanced users</strong></p>
+
+        <h4>Requirements</h4>
+        <ul>
+            <li>Windows operating system</li>
+            <li>Python 3.x installed</li>
+            <li>Required Python packages: <code>pandas</code>, <code>openpyxl</code>, <code>pillow</code></li>
+        </ul>
+
+        <h4>First-Time Setup</h4>
+        <ol>
+            <li>Install required packages:
+                <pre><code>pip install pandas openpyxl pillow</code></pre>
+            </li>
+            <li>Run the application:
+                <pre><code>python PerformanceResults.py</code></pre>
+            </li>
+            <li>The app will start with an empty database (or auto-load if <code>performance_data.json</code> exists)</li>
+        </ol>
+
+        <h3>Building Your Own Executable</h3>
+        <p>To create the standalone executable:</p>
+        <ol>
+            <li>Install PyInstaller:
+                <pre><code>pip install pyinstaller</code></pre>
+            </li>
+            <li>Run the build script:
+                <pre><code>python build_exe.py</code></pre>
+            </li>
+            <li>Find your executable at <code>dist/PerformanceResults.exe</code></li>
+        </ol>
+
+        <h2 id="getting-started">🎯 Getting Started</h2>
+
+        <h3>Importing Your Data</h3>
+        <p><strong>File → Import DB</strong></p>
+        <ol>
+            <li>Click <strong>File</strong> → <strong>Import DB</strong></li>
+            <li>Select your Excel file (.xlsx)</li>
+            <li>The app will:
+                <ul>
+                    <li>Import new records</li>
+                    <li>Skip duplicates (based on date + workout name)</li>
+                    <li>Show how many records were added</li>
+                    <li>Save to local database (<code>performance_data.json</code>)</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="note">
+            <strong>Note:</strong> You can import multiple Excel files. Records with the same date and workout name will not be duplicated.
+        </div>
+
+        <h3>Understanding the Tabs</h3>
+        <p>The app has three main tabs:</p>
+
+        <h4>📊 Metcons Tab</h4>
+        <ul>
+            <li>View all your Metcon workouts</li>
+            <li>Columns: Date, Name, Description, Result, Division (RX/RX+/SCL), Comment</li>
+            <li>Shows workouts in a flat list</li>
+        </ul>
+
+        <h4>🏋️ Weightlifting Tab</h4>
+        <ul>
+            <li>View all weightlifting sessions</li>
+            <li>Columns: Date, Name, Description (Rep Scheme), Result, Comment</li>
+            <li>Workouts are grouped by name (e.g., all "Back Squat" entries together)</li>
+            <li>Click <strong>+</strong> to expand a category and see all records</li>
+            <li>Click <strong>-</strong> to collapse a category</li>
+        </ul>
+
+        <h4>🏆 PRs Tab</h4>
+        <ul>
+            <li>View all your Personal Records</li>
+            <li>Same structure as Weightlifting tab</li>
+            <li>Shows only workouts marked as PRs</li>
+            <li>Grouped by workout name</li>
+        </ul>
+
+        <h2 id="features">✨ Key Features</h2>
+
+        <h3>🔍 Filtering Workouts</h3>
+        <p>Each tab has filtering options at the top:</p>
+
+        <h4>Date Range Filter</h4>
+        <ul>
+            <li>Enter <strong>Start Date</strong> and/or <strong>End Date</strong> (format: YYYY-MM-DD)</li>
+            <li>Example: <code>2024-01-01</code> to <code>2024-12-31</code></li>
+        </ul>
+
+        <h4>Text Search</h4>
+        <ul>
+            <li>Searches in workout name, description, and comments</li>
+            <li>Case-insensitive</li>
+            <li>Example: Search "squat" to find all squat variations</li>
+        </ul>
+
+        <h4>Using Filters</h4>
+        <ol>
+            <li>Enter your filter criteria</li>
+            <li>Click <strong>Apply Filters</strong></li>
+            <li>Click <strong>Clear Filters</strong> to see all records again</li>
+        </ol>
+
+        <h3>📑 Sorting Data</h3>
+        <p>Click any column header to sort by that column:</p>
+        <ul>
+            <li>First click: Sort ascending (A→Z, oldest→newest)</li>
+            <li>Second click: Sort descending (Z→A, newest→oldest)</li>
+        </ul>
+
+        <div class="note">
+            <strong>Note:</strong> In Weightlifting and PRs tabs, sorting maintains the grouped structure.
+        </div>
+
+        <h3>📖 Viewing Full Details</h3>
+
+        <h4>Details Panel (bottom of screen)</h4>
+        <ul>
+            <li>Click any workout to see its full details</li>
+            <li>Shows: Workout Name, Date, Result, Division, Comments</li>
+            <li>Description field shows the full text (not truncated)</li>
+        </ul>
+
+        <h4>Full Description Popup</h4>
+        <ul>
+            <li>Double-click any workout to open a popup window</li>
+            <li>Displays the complete description or rep scheme</li>
+            <li>Useful for long, multi-line descriptions</li>
+            <li>Click <strong>Close</strong> or press Esc to dismiss</li>
+        </ul>
+
+        <h3>➕ Adding New Records</h3>
+        <p><strong>File → Add Record</strong></p>
+
+        <ol>
+            <li>Click <strong>File</strong> → <strong>Add Record</strong></li>
+            <li>Fill in the form:
+                <ul>
+                    <li><strong>Date:</strong> Pre-filled with today's date (can be changed)</li>
+                    <li><strong>Workout Name:</strong> Required (e.g., "Fran", "Back Squat")</li>
+                    <li><strong>Type:</strong> Select Metcon or Weightlifting</li>
+                    <li><strong>Rep Scheme / Description:</strong> Workout details</li>
+                    <li><strong>Result:</strong> Required (e.g., "5:23", "225 lbs")</li>
+                    <li><strong>Division:</strong> For Metcons only (RX, RX+, or Scaled)</li>
+                    <li><strong>Personal Record:</strong> Check if this is a PR</li>
+                    <li><strong>Comment:</strong> Optional notes</li>
+                </ul>
+            </li>
+            <li>Click <strong>Save</strong> to add the record</li>
+            <li>The record appears in the appropriate tab(s) immediately</li>
+        </ol>
+
+        <div class="warning">
+            <strong>Duplicate Warning:</strong> If a record with the same date and name already exists, you'll be asked to confirm before adding.
+        </div>
+
+        <h3>💾 Exporting Data</h3>
+        <p><strong>File → Export DB</strong></p>
+
+        <ol>
+            <li>Click <strong>File</strong> → <strong>Export DB</strong></li>
+            <li>Choose what to export:
+                <ul>
+                    <li><strong>All Records:</strong> Everything in your database</li>
+                    <li><strong>Metcon Only:</strong> Just Metcon workouts</li>
+                    <li><strong>Weightlifting Only:</strong> Just weightlifting sessions</li>
+                    <li><strong>PRs Only:</strong> Just personal records</li>
+                </ul>
+            </li>
+            <li>Click <strong>Export</strong></li>
+            <li>Choose where to save the file</li>
+            <li>File is saved as Excel (.xlsx) format</li>
+        </ol>
+
+        <h4>Use Cases:</h4>
+        <ul>
+            <li>Create backups of your data</li>
+            <li>Share specific workout types with others</li>
+            <li>Open in Excel for custom analysis</li>
+            <li>Re-import into the app later</li>
+        </ul>
+
+        <h3>🗑️ Cleaning the Database</h3>
+        <p><strong>File → Clean DB</strong></p>
+
+        <div class="warning">
+            <strong>⚠️ Warning:</strong> This deletes ALL records permanently!
+        </div>
+
+        <ol>
+            <li>Click <strong>File</strong> → <strong>Clean DB</strong></li>
+            <li>Read the warning carefully</li>
+            <li>Click <strong>Yes, Delete All</strong> to confirm (or <strong>Cancel</strong> to abort)</li>
+            <li>All records are deleted and the database is reset</li>
+        </ol>
+
+        <div class="tip">
+            <strong>Best Practice:</strong> Export your data before cleaning, just in case!
+        </div>
+
+        <h2 id="tips">💡 Tips & Tricks</h2>
+
+        <h3>Navigation</h3>
+        <ul>
+            <li>Use the tab buttons at the top to switch between Metcons, Weightlifting, and PRs</li>
+            <li>In hierarchical tabs (Weightlifting/PRs), categories start collapsed - click + to expand</li>
+        </ul>
+
+        <h3>Data Entry</h3>
+        <ul>
+            <li>Use consistent naming (e.g., always "Back Squat", not "back squat" or "BS")</li>
+            <li>This helps with grouping in the Weightlifting and PRs tabs</li>
+            <li>Date format: YYYY-MM-DD (e.g., 2024-01-15)</li>
+        </ul>
+
+        <h3>Finding Workouts</h3>
+        <ul>
+            <li>Use the search box to quickly find specific workouts</li>
+            <li>Example: Search "fran" to find all Fran workouts</li>
+            <li>Combine date range + search for precise filtering</li>
+        </ul>
+
+        <h3>Managing PRs</h3>
+        <ul>
+            <li>When you beat a PR, add the new record and check "Personal Record"</li>
+            <li>Both records will appear in their respective tabs</li>
+            <li>Old PRs remain in Weightlifting/Metcons tabs</li>
+            <li>Only the newest PR (per workout name) typically matters</li>
+        </ul>
+
+        <h3>Backup Strategy</h3>
+        <ol>
+            <li>Export your data regularly (weekly or monthly)</li>
+            <li>Save exports with date in filename (e.g., <code>crossfit_backup_2024-04-18.xlsx</code>)</li>
+            <li>Keep original Excel files from your gym/tracking system</li>
+            <li>The app auto-saves to <code>performance_data.json</code> on every change</li>
+        </ol>
+
+        <h2 id="troubleshooting">🔧 Troubleshooting</h2>
+
+        <h3>App won't start</h3>
+        <ul>
+            <li>Check that Python is installed: <code>python --version</code></li>
+            <li>Install missing packages: <code>pip install pandas openpyxl pillow</code></li>
+        </ul>
+
+        <h3>Import fails</h3>
+        <ul>
+            <li>Check that file is .xlsx format (not .xls or .csv)</li>
+            <li>Ensure file has correct column names</li>
+            <li>Try opening file in Excel first to verify it's not corrupted</li>
+        </ul>
+
+        <h3>"nan" appearing in display</h3>
+        <ul>
+            <li>This is from the original Excel file</li>
+            <li>Future imports will clean these automatically</li>
+            <li>Edit the Excel file to remove "nan" values</li>
+        </ul>
+
+        <h3>Columns look truncated</h3>
+        <ul>
+            <li>Double-click the workout to see full description</li>
+            <li>Or check the Details panel at the bottom</li>
+        </ul>
+
+        <h3>Lost data after closing</h3>
+        <ul>
+            <li>Data is auto-saved to <code>performance_data.json</code></li>
+            <li>If this file is deleted, data is lost</li>
+            <li>Always keep Excel backups!</li>
+        </ul>
+
+        <h3>Categories not expanding</h3>
+        <ul>
+            <li>Click directly on the <strong>+</strong> symbol</li>
+            <li>Make sure you're in Weightlifting or PRs tab (Metcons doesn't have categories)</li>
+        </ul>
+
+        <h2>📋 Keyboard Shortcuts</h2>
+        <ul>
+            <li><strong>Esc:</strong> Close popup windows</li>
+            <li><strong>Tab:</strong> Navigate between fields in forms</li>
+            <li><strong>Enter:</strong> Confirm dialogs (in some cases)</li>
+        </ul>
+
+        <h2 id="faq">❓ Frequently Asked Questions</h2>
+
+        <h3>Q: Can I edit existing records?</h3>
+        <p><strong>A:</strong> Currently, no built-in edit feature. You can delete from the JSON file or Excel and re-import, or add a new corrected record.</p>
+
+        <h3>Q: What happens to old PRs when I set a new one?</h3>
+        <p><strong>A:</strong> Old records remain in the database but lose the "Is Personal Record" flag. You can still see them in Metcons/Weightlifting tabs.</p>
+
+        <h3>Q: Can I use this on Mac or Linux?</h3>
+        <p><strong>A:</strong> The code is Python/Tkinter, so it should work, but the icon feature is Windows-specific.</p>
+
+        <h3>Q: How many records can the app handle?</h3>
+        <p><strong>A:</strong> Tested with thousands of records. Very large datasets (10,000+) may slow down.</p>
+
+        <h3>Q: Can I track other workout types?</h3>
+        <p><strong>A:</strong> Currently only Metcon and Weightlifting. Other types require code modifications.</p>
+
+        <h3>Q: Where is my data stored?</h3>
+        <p><strong>A:</strong> In <code>performance_data.json</code> in the same folder as the app. Back this up regularly!</p>
+
+        <h2>📧 Support</h2>
+        <p>For technical issues, feature requests, or questions:</p>
+        <ul>
+            <li>Email: <a href="mailto:rony.crr@gmail.com">rony.crr@gmail.com</a></li>
+            <li>Check <code>DEVELOPMENT.md</code> for technical documentation</li>
+        </ul>
+
+        <h2>🎉 Quick Start Checklist</h2>
+        <ul class="checklist">
+            <li>Install Python and required packages</li>
+            <li>Run <code>python PerformanceResults.py</code></li>
+            <li>Import your first Excel file</li>
+            <li>Explore the three tabs</li>
+            <li>Try filtering and sorting</li>
+            <li>Add a manual record</li>
+            <li>Export a backup</li>
+            <li>Celebrate! You're tracking your CrossFit PRs! 🏋️‍♀️</li>
+        </ul>
+
+        <div class="footer">
+            <p><strong>App Version:</strong> 2.0<br>
+            <strong>Last Updated:</strong> April 2026<br>
+            <strong>Made with ❤️ for CrossFit athletes</strong></p>
+        </div>
+    </div>
+</body>
+</html>

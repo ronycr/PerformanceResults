@@ -1,0 +1,16 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": "PerformanceResults.py",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "chat.tools.terminal.autoApprove": {
+        "/^C:/Users/ronyc/AppData/Local/Microsoft/WindowsApps/python3\\.13\\.exe PerformanceResults\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
